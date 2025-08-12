@@ -39,10 +39,12 @@ A simple proof of concept project to test Google Sign-In integration for website
 5. Add Authorized JavaScript origins:
    - `http://localhost:3000`
    - `http://localhost`
-6. Add Authorized redirect URIs (optional for this implementation):
-   - `http://localhost:3000`
+6. Add Authorized redirect URIs:
+   - `http://localhost:3000/auth/google/callback`
 7. Click "Create"
-8. **Copy your Client ID** (looks like: `123456789-abcdefg.apps.googleusercontent.com`)
+8. **Copy your Client ID and Client Secret**
+   - Client ID looks like: `123456789-abcdefg.apps.googleusercontent.com`
+   - Client Secret looks like: `GOCSPX-xxxxxxxxxxxxx`
 
 ## Local Project Setup
 
@@ -56,9 +58,10 @@ cd google_login
    ```bash
    cp .env.example .env
    ```
-2. Edit `.env` and replace `YOUR_CLIENT_ID.apps.googleusercontent.com` with your actual Client ID:
+2. Edit `.env` and add your Google OAuth credentials:
    ```
    GOOGLE_CLIENT_ID=123456789-abcdefg.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxx
    ```
 
 ### Step 3: Install Dependencies
@@ -73,17 +76,19 @@ npm start
 
 ### Step 5: Test the Integration
 1. Open http://localhost:3000 in your browser
-2. Click "Sign in with Google"
-3. Select your Google account
-4. Authorize the application
-5. View your profile information displayed on the page
+2. Click "Sign in with Google" button
+3. You'll be redirected to Google's sign-in page
+4. Select your Google account or sign in
+5. Authorize the application (grant permissions)
+6. You'll be redirected back to see your profile information
 
 ## Features
-- Google Sign-In button integration
-- JWT token decoding
-- Display user profile information
+- OAuth 2.0 redirect flow (no popups)
+- Secure server-side token exchange
+- Display user profile information with avatar
 - Sign-out functionality
 - Clean, responsive UI
+- Account selection on each sign-in
 
 ## Troubleshooting
 
